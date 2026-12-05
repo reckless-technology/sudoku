@@ -3,18 +3,25 @@
 Guidance for Claude Code in this repository. The README is the long-form reference: using it, how it solves, the
 window, building, tests.
 
-Reckless Sudoku: a Sudoku solved by deduction, a step at a time, C++20, its window on reckless-toolkit (a git subtree
-at `external/reckless-toolkit`, built with its GUI on, its suites, its audio device layer and ASIO off). A
-public repository under the GNU General Public License version 3 or later (`LICENSE`). It began as a C# program in 2008; the
-C# is in the history, with the solver's design and its puzzles carried over.
+Reckless Sudoku: a Sudoku solved by deduction, a step at a time, C++20, its window on reckless-toolkit (a git subtree at
+`external/reckless-toolkit`, built with its GUI on, its suites, its audio device layer and ASIO off). A public
+repository under the GNU General Public License version 3 or later (`LICENSE`). It began as a C# program in 2008; the C#
+is in the history, with the solver's design and its puzzles carried over.
 
-## Parent: claude-skills
+## Working practice
 
-This repository inherits its working practice from the private `reckless-technology/claude-skills` repository (cloned at
-`~/work/claude-skills`; its `workspace/CLAUDE.md` is the cross-repo guide and its skills are linked into
-`~/.claude/skills`). Load the `reckless-working-practice` skill before committing, formatting, testing or installing
-anything here. This file holds only what is specific to this repository; where it differs from the parent, it wins
-here. Skills that apply here: `reckless-working-practice`, `reckless-app`, `reckless-releases`.
+The core rules (naming, formatting with clang-format 22.1.8, commit identity, issues and branches, pushing) are loaded
+from `~/.claude/CLAUDE.md` and are not repeated here. Skills that apply: `reckless-working-practice`, `reckless-app`
+(its CI jobs, packaging and update check), `reckless-releases`.
+
+## Before you...
+
+| Before you... | Read |
+|---|---|
+| change a technique, the solver's order or a step description | "Layout" below, and `README.md`, "How it solves" |
+| change CI, packaging or the puzzle bank | `README.md` and the `reckless-app` skill |
+| cut or promote a release | the `reckless-releases` skill; a tag or publication needs Jonny's word |
+| pull the toolkit in | `tools/toolkit-pull.sh`; never edit `external/reckless-toolkit/` |
 
 ## Layout
 
@@ -25,12 +32,12 @@ here. Skills that apply here: `reckless-working-practice`, `reckless-app`, `reck
   (the givens, the steps, the clashes, undo; every change to the givens rebuilds the board from them).
   The descriptions are what the window shows: change one and its tests change with it.
 - `src/app/` (`sudoku_gui`, `RecklessSudoku`, `sudoku_render`): `Controller` (the window's state and every message, no
-  toolkit), `BoardView` (draws a `BoardPicture`, the lit step's `Step::reasons` ringed: the marks a technique read,
-  the values that rule out a single's other choices; clicks, the right-click digit menu, the keys), `SidePanel` (headline,
+  toolkit), `BoardView` (draws a `BoardPicture`, the lit step's `Step::reasons` ringed: the marks a technique read, the
+  values that rule out a single's other choices; clicks, the right-click digit menu, the keys), `SidePanel` (headline,
   message, plates, steps list), `MainView` (the series' header with the company mark over the board and the panel),
   `menus`, `AboutView`, `settings_file` (`reckless-technology/sudoku/settings.json`), `puzzle_bank_folder` (the bank
-  beside the executable, in the bundle's Resources, or in `share/reckless-sudoku` for the .deb; New puzzle's source), `theme.h` (the Reckless dark
-  look: cream ink, amber accent, Noto Serif, Monaspace Xenon for the pencil marks).
+  beside the executable, in the bundle's Resources, or in `share/reckless-sudoku` for the .deb; New puzzle's source),
+  `theme.h` (the Reckless dark look: cream ink, amber accent, Noto Serif, Monaspace Xenon for the pencil marks).
 - `tests/solver/` (`sudoku_solver_test`): every puzzle in `puzzles/` solved with every step held to the solution, every
   technique called directly on every board on the way and held to it, built patterns for those no puzzle needs; and the
   Sudoku Exchange sample (`puzzles/sudoku_exchange`, public domain, its README says where from), 2,250 rated puzzles a
@@ -49,18 +56,13 @@ here. Skills that apply here: `reckless-working-practice`, `reckless-app`, `reck
 
 ## Rules
 
-- File and directory names lower_snake_case (Jonny's rule for every repository); classes and functions PascalCase,
-  members `snake_case_`, constants `kPascalCase`, booleans `is`/`has`/`can`/`may`/`do`/`does`, names spelled out;
-  `/** */` on declarations with `@param`/`@return`, `///<` on members;
-  American spelling in comments, documents and identifiers,
-  which describe the code as it is.
-- `.clang-format` is pawnstar's; clang-format 22.1.8 only (the pre-commit hook and CI check it).
-- Every commit authored and committed as `Jonny Reckless <jonny@recklesstechnology.com>`
-  (`git config core.hooksPath .githooks` installs the hooks that check it). Work on a branch, open a pull request, merge
-  when CI is green.
-- CI runs on GitHub's hosted runners, as a public repository must, and fetches nothing of its own: the toolkit's
-  files are a subtree here. `tools/toolkit-pull.sh` brings its head in, and it is pulled, never edited in this
-  repository - an edit here would be invisible to the toolkit and to the three other products that share it.
-- Every new behaviour gets a test; the solver's soundness is held by the puzzle and technique suites, which must stay
-  green: a step that strikes a solution's candidate is a bug, never a flaky test.
-- No releases, tags or promotions without Jonny's word.
+- **File and directory names are lower_snake_case**; classes and functions PascalCase, members `snake_case_`,
+  constants `kPascalCase`; `/** */` on declarations with `@param` and `@return`, `///<` on members; comments and
+  documents describe the code as it is.
+- **CI runs on GitHub's hosted runners**, as a public repository must, and fetches nothing of its own: the toolkit's
+  files are a subtree here.
+- **The toolkit is pulled, never edited here**: `tools/toolkit-pull.sh` brings its head in, and an edit here would be
+  invisible to the toolkit and to the three other products that share it.
+- **Every new behavior gets a test**, and the solver's soundness is held by the puzzle and technique suites, which must
+  stay green: a step that strikes a solution's candidate is a bug, never a flaky test.
+- **No releases, tags or promotions without Jonny's word.**
