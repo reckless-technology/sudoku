@@ -10,7 +10,7 @@ const std::vector<Solver::Finder> &Solver::Finders()
     static const std::vector<Finder> finders{
         techniques::NakedSingle, techniques::HiddenSingle, techniques::Pairs,        techniques::Intersections,
         techniques::Triples,     techniques::Quads,        techniques::XWing,        techniques::Swordfish,
-        techniques::Jellyfish,   techniques::XYWing,       techniques::XYZWing,      techniques::SimpleColouring,
+        techniques::Jellyfish,   techniques::XYWing,       techniques::XYZWing,      techniques::SimpleColoring,
         techniques::XYChain,     techniques::Nishio,       techniques::ForcingChain, techniques::ContradictionChain};
     return finders;
 }

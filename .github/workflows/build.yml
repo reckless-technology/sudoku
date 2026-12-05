@@ -8,7 +8,7 @@ name: build
 # Linux); every suite again under AddressSanitizer and UndefinedBehaviorSanitizer, and under ThreadSanitizer; and the C++
 # held to clang-format 22.1.8. The repository is public, so every job runs on a GitHub-hosted runner, its image
 # pinned by version (ubuntu-24.04, windows-2025, macos-15) and fresh each job, which costs a public repository
-# nothing; .github/actions/cpp installs what an image lacks. The organisation's self-hosted runners are not used:
+# nothing; .github/actions/cpp installs what an image lacks. The organization's self-hosted runners are not used:
 # its runner group does not serve public repositories, and opening it to them would let a fork's pull request run
 # on Jonny's machines. The window is built on the
 # toolkit, whose files are a git subtree in this repository (external/reckless-toolkit), so a checkout has
@@ -217,8 +217,8 @@ jobs:
 
   # Every suite under AddressSanitizer and UndefinedBehaviorSanitizer (the sanitize preset's options), the window's
   # launch on Xvfb's display, with a leak a failure and nothing suppressed. Kept tree build/ci-sanitize. So that a
-  # kernel's wider mmap randomisation never meets the sanitizers' fixed shadow memory, the suites run with the address
-  # space's randomisation off (setarch -R), which their children inherit.
+  # kernel's wider mmap randomization never meets the sanitizers' fixed shadow memory, the suites run with the address
+  # space's randomization off (setarch -R), which their children inherit.
   sanitizers:
     name: Linux sanitizers (address, undefined)
     runs-on: ubuntu-24.04
@@ -249,7 +249,7 @@ jobs:
 
   # Every suite under ThreadSanitizer (the tsan preset's options), its own build since it cannot share a process with
   # AddressSanitizer: the program's code and the toolkit's, the window's shell among it, with nothing suppressed. The
-  # prebuilt Skia is not instrumented, and draws on the calling thread alone. Kept tree build/ci-tsan; randomisation off
+  # prebuilt Skia is not instrumented, and draws on the calling thread alone. Kept tree build/ci-tsan; randomization off
   # as above.
   tsan:
     name: Linux sanitizer (thread)
@@ -366,7 +366,7 @@ jobs:
           echo "$(echo "$files" | grep -c .) files"
           "$venv/bin/clang-format" --dry-run -Werror $files
 
-  # The one check a ruleset requires: green when every job above passed, red when any failed, was cancelled or did not
+  # The one check a ruleset requires: green when every job above passed, red when any failed, was canceled or did not
   # run.
   ci:
     name: CI

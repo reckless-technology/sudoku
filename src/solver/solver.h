@@ -24,7 +24,7 @@ class Solver
 
     /**
      * @return The techniques in the order they are tried: singles (naked, hidden), pairs, intersections, triples,
-     * quads, X-wing, swordfish, jellyfish, XY-wing, XYZ-wing, simple colouring, XY-chain, Nishio, forcing chain,
+     * quads, X-wing, swordfish, jellyfish, XY-wing, XYZ-wing, simple coloring, XY-chain, Nishio, forcing chain,
      * contradiction chain.
      */
     static const std::vector<Finder> &Finders();

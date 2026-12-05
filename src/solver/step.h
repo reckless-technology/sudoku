@@ -30,7 +30,7 @@ enum class Technique
     kJellyfish,          ///< The X-wing on four lines.
     kXYWing,             ///< A two-candidate square and two it sees, which between them rule a digit out.
     kXYZWing,            ///< The XY-wing round a three-candidate square.
-    kSimpleColouring,    ///< One digit's chains of strong links coloured in two, one colour true.
+    kSimpleColoring,     ///< One digit's chains of strong links colored in two, one color true.
     kXYChain,            ///< A chain of two-candidate squares whose two ends cannot both lack a digit.
     kNishio,             ///< A digit that, placed in a square, leaves another unit no place for it.
     kForcingChain,       ///< A square whose every candidate leads, by singles, to the same conclusion.
@@ -42,7 +42,7 @@ inline constexpr std::array<Technique, 20> kTechniques{
     Technique::kNakedSingle, Technique::kHiddenSingle, Technique::kNakedPair,    Technique::kHiddenPair,
     Technique::kPointing,    Technique::kClaiming,     Technique::kNakedTriple,  Technique::kHiddenTriple,
     Technique::kNakedQuad,   Technique::kHiddenQuad,   Technique::kXWing,        Technique::kSwordfish,
-    Technique::kJellyfish,   Technique::kXYWing,       Technique::kXYZWing,      Technique::kSimpleColouring,
+    Technique::kJellyfish,   Technique::kXYWing,       Technique::kXYZWing,      Technique::kSimpleColoring,
     Technique::kXYChain,     Technique::kNishio,       Technique::kForcingChain, Technique::kContradictionChain};
 
 /**

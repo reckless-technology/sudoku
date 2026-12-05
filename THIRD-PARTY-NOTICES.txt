@@ -2,8 +2,8 @@ THIRD-PARTY NOTICES
 
 Reckless Sudoku is copyright (C) 2008-2026 Jonny Reckless and licensed under the GNU General Public
 License, version 3 or later (LICENSE). Its executable, and the puzzles installed beside it, contain
-the third-party software and data below, each part used under its own licence, which this file
-reproduces wherever the licence asks for it. Nothing in the GPL limits any right these licences give
+the third-party software and data below, each part used under its own license, which this file
+reproduces wherever the license asks for it. Nothing in the GPL limits any right these licenses give
 you.
 
 Where each part is used
@@ -227,12 +227,12 @@ Used in: Reckless Sudoku
 
 Reckless Sudoku draws its window through Skia m144, linked from the prebuilt static libraries of the
 skia-pack release m144-e2e6623374-4, built from Skia's commit
-e2e66233743d048dc880203b6598fd34d94d9765. It holds Skia's own code - its raster renderer, its colour
+e2e66233743d048dc880203b6598fd34d94d9765. It holds Skia's own code - its raster renderer, its color
 management (skcms) and its PNG decoder - and, of the libraries the release bundles, libpng and zlib
 (sections 4 and 5), and on Linux FreeType (section 6), which draws the text there; it declines every
 other image decoder, so no other bundled library is linked.
 
-Skia's licence, the LICENSE file of its source tree at that commit, which skcms, a part of the same
+Skia's license, the LICENSE file of its source tree at that commit, which skcms, a part of the same
 tree, shares:
 
 Copyright (c) 2011 Google Inc. All rights reserved.
@@ -469,7 +469,7 @@ Used in: Reckless Sudoku on Linux
 ====================================================================================================
 
 This software is based in part on the work of the FreeType Team. FreeType is used under the FreeType
-License, the first of the two licences it offers.
+License, the first of the two licenses it offers.
 
 Portions of this software are copyright © 2024 The FreeType Project (https://freetype.org). All
 rights reserved.

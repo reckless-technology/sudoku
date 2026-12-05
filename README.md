@@ -6,7 +6,7 @@ each step what it saw. C++20, its window drawn with Skia on reckless-toolkit, fo
 
 ## Using it
 
-- **The board** is labelled as a chess board is: the columns a to i from the left, the rows 1 to 9 from the bottom, so
+- **The board** is labeled as a chess board is: the columns a to i from the left, the rows 1 to 9 from the bottom, so
   the top left square is a9. Every step names squares that way, and rows and columns by their labels ("row 6",
   "column e"); the boxes are numbered 1 to 9 in reading order from the top left.
 - **Entering a puzzle.** Click a square, or move to it with the arrow keys, and type 1 to 9; 0, Delete, Backspace or
@@ -52,7 +52,7 @@ starts again from the simplest:
    {1,3} is a naked triple.
 3. X-wing, swordfish and jellyfish: a digit's places on two, three or four rows confined to as many columns, or the
    other way round.
-4. XY-wing and XYZ-wing; simple colouring (a digit's chains of strong links, coloured alternately); XY-chains.
+4. XY-wing and XYZ-wing; simple coloring (a digit's chains of strong links, colored alternately); XY-chains.
 5. Nishio (a digit placed and its own singles followed until a unit has no place for it), forcing chains (every
    candidate of a square leading, by singles, to the same conclusion) and contradiction chains (a candidate leading, by
    singles, to a contradiction).
@@ -152,31 +152,31 @@ builds as 0.0.0, with a warning.
   `THIRD-PARTY-NOTICES.txt` into a folder of their own; everything after it reads the stage, and a build tree without
   the whole bank stops it.
 - Windows: `packaging/windows/make_installer.ps1` compiles `sudoku.iss` with Inno Setup 6.7.3 (fetched and held to its
-  hash with `-Fetch`) into `reckless-sudoku-<version>-win64-setup.exe`. It shows the licence, then installs for
+  hash with `-Fetch`) into `reckless-sudoku-<version>-win64-setup.exe`. It shows the license, then installs for
   the current user by default, under the user's Programs folder in `Reckless Technology\Sudoku`, or, at the dialog's
-  choice, for every user under `Program Files\Reckless Technology\Sudoku`, beside the organisation's other products,
+  choice, for every user under `Program Files\Reckless Technology\Sudoku`, beside the organization's other products,
   with a Start-menu entry in the shared `Reckless Technology` group. Its uninstaller takes away what it installed and
   nothing else. `test_installer.ps1` installs a test build of it under a folder of its own, checks every file, launches
   the installed program for its launch check, installs it again over itself and uninstalls it, with two sibling
   products' folders beside it left as they were.
 - macOS: `packaging/macos/make_installer.sh` makes `reckless-sudoku-<version>-macos.pkg`, for macOS 13.3 and later on
-  either kind of Mac: the licence shown, then `RecklessSudoku.app` and `Uninstall Reckless Sudoku.app` in
-  `/Applications/Reckless Technology`, the licence and the notices in `/Library/Documentation/Reckless Sudoku`. The
+  either kind of Mac: the license shown, then `RecklessSudoku.app` and `Uninstall Reckless Sudoku.app` in
+  `/Applications/Reckless Technology`, the license and the notices in `/Library/Documentation/Reckless Sudoku`. The
   uninstaller asks, then removes those (each bundle only when its identifier is the program's) and the package's
   receipts, removes the shared folder only when it is empty, and removes the person's settings only if asked.
   `test_installer.sh` holds the package to the stage and runs the uninstaller's script on a stand-in for `/` beside
   another product's app. `sign.sh` signs the staged app for a release.
 - Linux: `packaging/linux/make_deb.sh` makes the Debian package `reckless-sudoku-<version>-linux-amd64.deb` - the
   program at `/opt/reckless-technology/bin/reckless-sudoku`, the puzzle bank in
-  `/opt/reckless-technology/share/reckless-sudoku/puzzles`, a menu entry, the icon, the licence, the notices and a copyright
+  `/opt/reckless-technology/share/reckless-sudoku/puzzles`, a menu entry, the icon, the license, the notices and a copyright
   file under `/usr/share/doc/reckless-sudoku` - its Depends read off the binary; `test_deb.sh` holds it to the stage.
   `make_tarball.sh` makes the portable `reckless-sudoku-<version>-linux-x64.tar.xz`, the stage in one folder, and holds
   it to the stage.
 
 ## CI
 
-`.github/workflows/build.yml`, on the organisation's self-hosted runners (the repository is private; the short jobs on
-the runners labelled `light`), on every push to `main`, every pull request and by hand:
+`.github/workflows/build.yml`, on the organization's self-hosted runners (the repository is private; the short jobs on
+the runners labeled `light`), on every push to `main`, every pull request and by hand:
 
 - Windows with MSVC builds everything, runs every suite including the window's launch and the notices' check, makes the
   installer unsigned and puts it through `test_installer.ps1`, and keeps `RecklessSudoku.exe` and the installer as the
@@ -205,18 +205,18 @@ Windows installer, the macOS package, the Debian package and the tarball - onto 
 there. The release stays a private draft: nothing in the workflow publishes it, makes its tag or copies it elsewhere. A
 draft of the same version from an earlier run is replaced; a published one stops the run.
 
-Signing uses the organisation's secrets where the repository has them, and is left out with a warning where it has not:
+Signing uses the organization's secrets where the repository has them, and is left out with a warning where it has not:
 on Windows the installer and its uninstaller are signed through SSL.com's eSigner (the toolkit's
 `tools/esigner-sign.ps1`, when `ESIGNER_USERNAME` is set); on macOS the app is signed with the Developer ID Application
-identity and the hardened runtime, the package with the Developer ID Installer identity, then notarised and stapled (the
+identity and the hardened runtime, the package with the Developer ID Installer identity, then notarized and stapled (the
 toolkit's `tools/sign-mac.sh`, when `MACOS_DEVELOPER_ID_APPLICATION_P12` is set).
 
-## Licence
+## License
 
 Reckless Sudoku is free software under the GNU General Public License, version 3 or later (`LICENSE`), which
 every installer shows and carries. The third-party parts the executable contains (Skia with libpng, zlib and, on Linux,
 FreeType; the Noto Serif and Monaspace Xenon typefaces) and the public-domain puzzle bank installed beside it are listed
-with their licences in `THIRD-PARTY-NOTICES.txt`,
+with their licenses in `THIRD-PARTY-NOTICES.txt`,
 which every package installs. Help > About says both in a line each, as every Reckless app's About does.
 
 ## History

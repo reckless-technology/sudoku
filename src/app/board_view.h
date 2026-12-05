@@ -16,7 +16,7 @@ namespace sudoku::app
 {
 
 /**
- * The board, square and centred: the givens in bold cream, the solver's values in amber, the pencil marks in the
+ * The board, square and centered: the givens in bold cream, the solver's values in amber, the pencil marks in the
  * monospaced family, and the lit step - its squares washed in amber, the pencil marks it read on amber discs and the
  * values that rule a single's other choices out ringed, the values it placed in green, the candidates it struck in red;
  * its marks drawn even with the pencil marks hidden. A click chooses a square and a right click offers its digits; the
@@ -52,7 +52,7 @@ class BoardView final : public reckless::view::View
     static void PaintBoard(reckless::gfx::Canvas &c, reckless::gfx::RectF board, const BoardPicture &picture,
                            bool has_focus);
 
-    /** @return The board's square in the view: the largest that fits, with a margin, centred. */
+    /** @return The board's square in the view: the largest that fits, with a margin, centered. */
     reckless::gfx::RectF BoardArea() const noexcept;
 
     /**

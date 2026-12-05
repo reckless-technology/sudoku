@@ -1,5 +1,5 @@
 #pragma once
-/// @file theme.h The window's colours and fonts: the Reckless apps' dark look - the cream ink, the amber accent, Noto
+/// @file theme.h The window's colors and fonts: the Reckless apps' dark look - the cream ink, the amber accent, Noto
 /// Serif for the interface and Monaspace Xenon for the pencil marks and the squares' names - and the board's.
 
 #include "AppTheme.h"
@@ -21,7 +21,7 @@ namespace sudoku::app::theme
 
 using reckless::gfx::Color;
 
-inline constexpr Color kWindow{0xff29282cu};   ///< The window's colour, behind the board.
+inline constexpr Color kWindow{0xff29282cu};   ///< The window's color, behind the board.
 inline constexpr Color kPanel{0xff1b1a1du};    ///< The side panel and the header: one step darker.
 inline constexpr Color kRow{0xff222125u};      ///< A row of a list.
 inline constexpr Color kRule{0xff3b3936u};     ///< The rules and the frames round a section.
@@ -39,7 +39,7 @@ inline constexpr Color kBoard{0xff1f1e22u};     ///< The board's squares.
 inline constexpr Color kThinLine{0xff47443fu};  ///< The lines between squares.
 inline constexpr Color kThickLine{0xffb3a88fu}; ///< The lines round the boxes and the board.
 
-/** @return The window's colours as the toolkit's app shell and its widgets take them. */
+/** @return The window's colors as the toolkit's app shell and its widgets take them. */
 inline reckless::app::Theme Shell()
 {
     return {kWindow, kRule, kPanel, kRow, kInk, kMuted, kFaint, kAmber, kAmberDim, kGood, kBad};
@@ -107,7 +107,7 @@ namespace sudoku::app::theme
 {
 
 /**
- * The window's buttons: the series' button plate in the window's colours (look::DrawButtonPlate), with a toggle's lamp
+ * The window's buttons: the series' button plate in the window's colors (look::DrawButtonPlate), with a toggle's lamp
  * at its left (look::DrawPlateLamp), and its caption in the interface's face.
  * @return The painter.
  */
@@ -131,7 +131,7 @@ inline reckless::view::Button::Painter PlatePainter()
     };
 }
 
-/** @return The steps list's look: the panel's colours, the chosen step on the selection's amber. */
+/** @return The steps list's look: the panel's colors, the chosen step on the selection's amber. */
 inline reckless::view::ListView::Style StepsLook()
 {
     reckless::view::ListView::Style style;
@@ -149,14 +149,14 @@ inline reckless::view::ListView::Style StepsLook()
     return style;
 }
 
-/** @return The menus' look: the panel's colours under the interface's face. */
+/** @return The menus' look: the panel's colors under the interface's face. */
 inline reckless::view::MenuStyle MenuLook()
 {
     return reckless::panel::MenuStyle(Shell().Palette());
 }
 
 /**
- * The drawn menu bar (Linux's, and the window drawn to an image): the panel's colour under the interface's face.
+ * The drawn menu bar (Linux's, and the window drawn to an image): the panel's color under the interface's face.
  * @return The bar's look.
  */
 inline reckless::app::MenuBarStyle MenuBarLook()
