@@ -236,7 +236,7 @@ def build(build_dir):
         rows.append(f"  {n[key]:>2}. {title.split(',')[0]:<44} {used}")
     head = ("THIRD-PARTY NOTICES\n\n" + prose(
         "Reckless Sudoku is copyright (C) 2008-2026 Jonny Reckless and licensed under the GNU General Public "
-        "License, version 3 or later (LICENSE). Its executable, and "
+        "License, version 3 only (LICENSE). Its executable, and "
         "the puzzles installed beside it, contain the third-party software and data below, each part used under its "
         "own license, which this file reproduces wherever the license asks for it. Nothing in the GPL limits any right these licenses give you.") +
         "\n\nWhere each part is used\n\n" + "\n".join(rows) + "\n")

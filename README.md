@@ -213,8 +213,8 @@ toolkit's `tools/sign-mac.sh`, when `MACOS_DEVELOPER_ID_APPLICATION_P12` is set)
 
 ## License
 
-Reckless Sudoku is free software under the GNU General Public License, version 3 or later (`LICENSE`), which
-every installer shows and carries. The third-party parts the executable contains (Skia with libpng, zlib and, on Linux,
+Reckless Sudoku is free software under the GNU General Public License, version 3 only (`LICENSE`), with no "or later"
+option, which every installer shows and carries. The third-party parts the executable contains (Skia with libpng, zlib and, on Linux,
 FreeType; the Noto Serif and Monaspace Xenon typefaces) and the public-domain puzzle bank installed beside it are listed
 with their licenses in `THIRD-PARTY-NOTICES.txt`,
 which every package installs. Help > About says both in a line each, as every Reckless app's About does.

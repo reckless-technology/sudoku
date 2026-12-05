@@ -5,7 +5,7 @@ window, building, tests.
 
 Reckless Sudoku: a Sudoku solved by deduction, a step at a time, C++20, its window on reckless-toolkit (a git subtree at
 `external/reckless-toolkit`, built with its GUI on, its suites, its audio device layer and ASIO off). A public
-repository under the GNU General Public License version 3 or later (`LICENSE`). It began as a C# program in 2008; the C#
+repository under the GNU General Public License, version 3 only (`LICENSE`). It began as a C# program in 2008; the C#
 is in the history, with the solver's design and its puzzles carried over.
 
 ## Working practice
