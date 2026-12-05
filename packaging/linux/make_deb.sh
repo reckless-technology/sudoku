@@ -65,7 +65,7 @@ Comment: The third-party parts the program contains are used under the licenses
 
 Files: *
 Copyright: 2008-2026 Jonny Reckless
-License: GPL-3.0-or-later
+License: GPL-3
 
 Files: opt/reckless-technology/share/reckless-sudoku/puzzles/*
 Copyright: none: the Sudoku Exchange puzzle bank's authors dedicated it to the public domain
@@ -73,10 +73,9 @@ License: public-domain
  The Sudoku Exchange "Puzzle Bank" (https://github.com/grantm/sudoku-exchange-puzzle-bank), unchanged; its
  dedication is reproduced in /usr/share/doc/reckless-sudoku/THIRD-PARTY-NOTICES.txt.
 
-License: GPL-3.0-or-later
+License: GPL-3
  This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
- License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
- version.
+ License as published by the Free Software Foundation, version 3 of the License.
  .
  This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
