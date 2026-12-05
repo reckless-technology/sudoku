@@ -3,7 +3,7 @@
 # dpkg-deb on the machine that built the binary -
 #
 #   /opt/reckless-technology/bin/reckless-sudoku
-#       the program, beside the organisation's other apps
+#       the program, beside the organization's other apps
 #   /opt/reckless-technology/share/reckless-sudoku/puzzles/
 #       the puzzle bank it offers new puzzles from, where it looks for it beside its bin folder
 #   /usr/share/applications/com.recklesstechnology.sudoku.desktop
@@ -60,7 +60,7 @@ Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Reckless Sudoku
 Upstream-Contact: Jonny Reckless <hello@recklesstechnology.com>
 Source: https://github.com/reckless-technology/sudoku
-Comment: The third-party parts the program contains are used under the licences
+Comment: The third-party parts the program contains are used under the licenses
  /usr/share/doc/reckless-sudoku/THIRD-PARTY-NOTICES.txt reproduces.
 
 Files: *
@@ -81,7 +81,7 @@ License: GPL-3.0-or-later
  This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
  .
- The licence's full text is in /usr/share/doc/reckless-sudoku/LICENSE.txt; on Debian systems it is also in
+ The license's full text is in /usr/share/doc/reckless-sudoku/LICENSE.txt; on Debian systems it is also in
  /usr/share/common-licenses/GPL-3.
 COPYRIGHT
 chmod 0644 "$doc/copyright"

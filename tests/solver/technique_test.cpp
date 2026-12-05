@@ -63,7 +63,7 @@ std::vector<NamedFinder> Finders()
         {"Jellyfish", techniques::Jellyfish, 1},
         {"XYWing", techniques::XYWing, 1},
         {"XYZWing", techniques::XYZWing, 1},
-        {"SimpleColouring", techniques::SimpleColouring, 1},
+        {"SimpleColoring", techniques::SimpleColoring, 1},
         {"XYChain", techniques::XYChain, 1},
         {"Nishio", techniques::Nishio, 4},
         {"ForcingChain", techniques::ForcingChain, 8},
@@ -362,7 +362,7 @@ TEST(Techniques, EveryTechniqueHasANameOfItsOwn)
     }
     EXPECT_EQ(names.size(), kTechniques.size());
     EXPECT_EQ(TechniqueName(kTechniques.front()), "Naked single");
-    EXPECT_EQ(TechniqueName(Technique::kSimpleColouring), "Simple colouring");
+    EXPECT_EQ(TechniqueName(Technique::kSimpleColoring), "Simple coloring");
     EXPECT_EQ(TechniqueName(kTechniques.back()), "Contradiction chain");
 }
 

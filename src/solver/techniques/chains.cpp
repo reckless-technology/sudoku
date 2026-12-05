@@ -69,7 +69,7 @@ int &At(std::array<int, geometry::kCellCount> &squares, int cell)
 
 } // namespace
 
-std::optional<Step> SimpleColouring(const Grid &grid)
+std::optional<Step> SimpleColoring(const Grid &grid)
 {
     for (int digit = 1; digit <= 9; digit++)
     {
@@ -83,17 +83,17 @@ std::optional<Step> SimpleColouring(const Grid &grid)
                 Link(links, places[1], places[0]);
             }
         }
-        std::array<int, geometry::kCellCount> colours{};
-        colours.fill(-1);
+        std::array<int, geometry::kCellCount> colors{};
+        colors.fill(-1);
         for (const auto &entry : links)
         {
             int start = entry.first;
-            if (At(colours, start) >= 0)
+            if (At(colors, start) >= 0)
             {
                 continue;
             }
             std::vector<int> component{start};
-            At(colours, start) = 0;
+            At(colors, start) = 0;
             std::deque<int> queue{start};
             while (!queue.empty())
             {
@@ -101,23 +101,23 @@ std::optional<Step> SimpleColouring(const Grid &grid)
                 queue.pop_front();
                 for (int next : links.at(cell))
                 {
-                    if (At(colours, next) >= 0)
+                    if (At(colors, next) >= 0)
                     {
                         continue;
                     }
-                    At(colours, next) = 1 - At(colours, cell);
+                    At(colors, next) = 1 - At(colors, cell);
                     component.push_back(next);
                     queue.push_back(next);
                 }
             }
             std::sort(component.begin(), component.end());
-            std::array<std::vector<int>, 2> by_colour;
+            std::array<std::vector<int>, 2> by_color;
             for (int cell : component)
             {
-                by_colour[static_cast<std::size_t>(At(colours, cell))].push_back(cell);
+                by_color[static_cast<std::size_t>(At(colors, cell))].push_back(cell);
             }
-            std::string chain = geometry::Names(by_colour[0]) + " | " + geometry::Names(by_colour[1]);
-            for (const std::vector<int> &same : by_colour)
+            std::string chain = geometry::Names(by_color[0]) + " | " + geometry::Names(by_color[1]);
+            for (const std::vector<int> &same : by_color)
             {
                 if (!HasTwoInAUnit(same))
                 {
@@ -128,10 +128,10 @@ std::optional<Step> SimpleColouring(const Grid &grid)
                 {
                     eliminations.push_back(Candidate{cell, digit});
                 }
-                std::string description = "Simple colouring (wrap): " + std::to_string(digit) + "'s chain " + chain +
-                                          " has two squares of one colour in a unit, so that colour is false - " +
+                std::string description = "Simple coloring (wrap): " + std::to_string(digit) + "'s chain " + chain +
+                                          " has two squares of one color in a unit, so that color is false - " +
                                           Removes(eliminations);
-                return Step{Technique::kSimpleColouring,
+                return Step{Technique::kSimpleColoring,
                             std::move(description),
                             {},
                             std::move(eliminations),
@@ -141,18 +141,18 @@ std::optional<Step> SimpleColouring(const Grid &grid)
             std::vector<Candidate> trapped;
             for (int cell = 0; cell < geometry::kCellCount; cell++)
             {
-                if (grid.IsEmpty(cell) && digits::Contains(grid.Candidates(cell), digit) && At(colours, cell) < 0 &&
-                    SeesAny(cell, by_colour[0]) && SeesAny(cell, by_colour[1]))
+                if (grid.IsEmpty(cell) && digits::Contains(grid.Candidates(cell), digit) && At(colors, cell) < 0 &&
+                    SeesAny(cell, by_color[0]) && SeesAny(cell, by_color[1]))
                 {
                     trapped.push_back(Candidate{cell, digit});
                 }
             }
             if (!trapped.empty())
             {
-                std::string description = "Simple colouring (trap): " + std::to_string(digit) + "'s chain " + chain +
-                                          " - one colour holds it, so what sees both colours loses it - " +
+                std::string description = "Simple coloring (trap): " + std::to_string(digit) + "'s chain " + chain +
+                                          " - one color holds it, so what sees both colors loses it - " +
                                           Removes(trapped);
-                return Step{Technique::kSimpleColouring,
+                return Step{Technique::kSimpleColoring,
                             std::move(description),
                             {},
                             std::move(trapped),

@@ -77,11 +77,11 @@ std::optional<Step> XYWing(const Grid &grid);
 std::optional<Step> XYZWing(const Grid &grid);
 
 /**
- * The first simple colouring that strikes a candidate: a digit's strong links (units where it has exactly two places)
- * form chains coloured alternately; two squares of one colour in a unit make that colour false (a wrap), and a square
- * seeing both colours loses the digit (a trap).
+ * The first simple coloring that strikes a candidate: a digit's strong links (units where it has exactly two places)
+ * form chains colored alternately; two squares of one color in a unit make that color false (a wrap), and a square
+ * seeing both colors loses the digit (a trap).
  */
-std::optional<Step> SimpleColouring(const Grid &grid);
+std::optional<Step> SimpleColoring(const Grid &grid);
 
 /**
  * The first XY-chain, of three squares or more, that strikes a candidate: two-candidate squares, each seeing the next

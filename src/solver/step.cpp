@@ -41,8 +41,8 @@ std::string_view TechniqueName(Technique technique)
         return "XY-wing";
     case Technique::kXYZWing:
         return "XYZ-wing";
-    case Technique::kSimpleColouring:
-        return "Simple colouring";
+    case Technique::kSimpleColoring:
+        return "Simple coloring";
     case Technique::kXYChain:
         return "XY-chain";
     case Technique::kNishio:

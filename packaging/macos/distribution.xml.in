@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The product package's distribution (packaging/macos/make_installer.sh fills in the version): the
-     licence, macOS 13.3 and later on either kind of Mac, and the three parts every install takes. -->
+     license, macOS 13.3 and later on either kind of Mac, and the three parts every install takes. -->
 <installer-gui-script minSpecVersion="2">
     <title>Reckless Sudoku @VERSION@</title>
     <license file="LICENSE.txt"/>
@@ -19,7 +19,7 @@
     <choice id="app" title="Reckless Sudoku" visible="false">
         <pkg-ref id="com.recklesstechnology.sudoku.app"/>
     </choice>
-    <choice id="docs" title="Reckless Sudoku's licence and notices" visible="false">
+    <choice id="docs" title="Reckless Sudoku's license and notices" visible="false">
         <pkg-ref id="com.recklesstechnology.sudoku.docs"/>
     </choice>
     <choice id="uninstaller" title="Uninstall Reckless Sudoku" visible="false">

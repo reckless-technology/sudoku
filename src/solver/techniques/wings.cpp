@@ -78,8 +78,8 @@ std::optional<Step> XYWing(const Grid &grid)
                 }
                 int                      digit = digits::First(z);
                 const std::array<int, 2> ends{first, second};
-                const std::array<int, 1> centre{pivot};
-                std::vector<Candidate>   eliminations = Seeing(grid, digit, ends, centre);
+                const std::array<int, 1> center{pivot};
+                std::vector<Candidate>   eliminations = Seeing(grid, digit, ends, center);
                 if (!eliminations.empty())
                 {
                     std::string description = "XY-wing: pivot " + geometry::Name(pivot) + " " +
