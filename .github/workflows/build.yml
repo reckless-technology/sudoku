@@ -6,7 +6,7 @@ name: build
 # kept), macOS universal (every suite, both slices and the floor of 13.3 held; the installer package, unsigned, kept),
 # each package held to its stage as release.yml holds a release's; the program's line coverage held to 95 % (gcc on
 # Linux); every suite again under AddressSanitizer and UndefinedBehaviorSanitizer, and under ThreadSanitizer; and the C++
-# held to clang-format 22.1.8. The repository is public, so every job runs on a GitHub-hosted runner, its image
+# held to clang-format 23.1.5. The repository is public, so every job runs on a GitHub-hosted runner, its image
 # pinned by version (ubuntu-24.04, windows-2025, macos-15) and fresh each job, which costs a public repository
 # nothing; .github/actions/cpp installs what an image lacks. The organization's self-hosted runners are not used:
 # its runner group does not serve public repositories, and opening it to them would let a fork's pull request run
@@ -354,12 +354,12 @@ jobs:
       - uses: actions/checkout@v5
         with:
           clean: false
-      - name: clang-format 22.1.8
+      - name: clang-format 23.1.5
         run: |
-          venv="$RUNNER_TOOL_CACHE/clang-format-22.1.8"
+          venv="$RUNNER_TOOL_CACHE/clang-format-23.1.5"
           if [ ! -x "$venv/bin/clang-format" ]; then
             python3 -m venv "$venv"
-            "$venv/bin/pip" install --quiet 'clang-format==22.1.8'
+            "$venv/bin/pip" install --quiet 'clang-format==23.1.5'
           fi
           "$venv/bin/clang-format" --version
           files=$(git ls-files -- 'src/*.h' 'src/*.cpp' 'tests/*.h' 'tests/*.cpp')
