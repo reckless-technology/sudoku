@@ -21,7 +21,7 @@ struct Settings
 {
     bool shows_pencil_marks{false}; ///< Whether empty squares show the digits they may take; off until asked
                                     ///< for (Jonny, 2026-10-23), and off again at each new puzzle.
-    int window_percent{100};        ///< The window's size from the View menu, 50 to 150; 100 by default.
+    int  window_percent{100};       ///< The window's size from the View menu, 50 to 150; 100 by default.
 
     /**
      * @param other Other settings.
