@@ -100,8 +100,8 @@ build/release/src/app/RecklessSudoku.exe
 ```
 
 On Linux (Debian, Ubuntu or Mint, with gcc) the packages are
-`build-essential cmake ninja-build pkg-config git libfreetype-dev libfontconfig1-dev libx11-dev`, the same presets
-build `build/release/src/app/reckless-sudoku`, and the window's launch (`app_smoke`, label `window`) needs a display,
+`build-essential cmake ninja-build pkg-config git libfreetype-dev libfontconfig1-dev libx11-dev libxext-dev
+libxpresent-dev`, the same presets build `build/release/src/app/reckless-sudoku`, and the window's launch (`app_smoke`, label `window`) needs a display,
 which `xvfb-run -a ctest --preset release -L window` gives it where there is none. The `sanitize` preset builds
 everything under AddressSanitizer and UndefinedBehaviorSanitizer, the `tsan` preset under ThreadSanitizer (gcc or
 clang, Linux or macOS), each with a build and a test preset of the same name; neither suppresses anything. On macOS,
